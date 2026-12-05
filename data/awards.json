@@ -1,5 +1,14 @@
 [
 {
+  "isFeatured": true,
+  "date": "2026.12",
+  "title": "和歌山大学paizaランクチャレンジでダブル受賞",
+  "description": "和歌山大学のpaizaランクチャレンジにおいて、paizaランク賞とpaizaトロフィー賞をダブル受賞しました！",
+  "behindTheScenes": "授賞式で突然のスピーチがあり、少し緊張しました。もっと上手に言えるようになります！",
+  "link": ""
+},
+
+{
   "isFeatured": false,
   "date": "2026.11",
   "title": "第13回 Gemini Challenge 部門別 MVPに選出",
