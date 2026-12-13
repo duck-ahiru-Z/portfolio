@@ -172,6 +172,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const profileSummary = document.getElementById('profile-summary');
 
     if (heroTitle) heroTitle.textContent = datasets.profile.name;
+    // 各版のプロフィール名をブラウザのタブ名に反映
+    document.title = `${datasets.profile.name} | Portfolio`;
     if (heroSubtitle) heroSubtitle.textContent = datasets.profile.catchphrase;
     if (profileAffiliation) profileAffiliation.innerHTML = `<strong>所属:</strong> ${datasets.profile.affiliation}`;
     if (profileGroup) profileGroup.innerHTML = `<strong>所属団体:</strong> ${datasets.profile.group}`;
@@ -667,18 +669,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!certsContainer) return;
 
     certsContainer.innerHTML = '';
-    // isAcquired が true のものだけをフィルタリングして描画
+    // isAcquired: true は公開、false は非表示。資格の取得状況を示すラベルは描画しない。
     const activeCerts = certifications.filter(cert => cert.isAcquired);
 
     activeCerts.forEach(cert => {
       const li = document.createElement('li');
-      const badgeHtml = `<span class="tag tag-favorite" style="font-size:0.65rem; margin-left:0.4rem; padding:0.1rem 0.3rem;">取得済</span>`;
       
       li.innerHTML = `
         <div>
           <span class="cert-date">${cert.date}</span>
           <span class="cert-title">${cert.title}</span>
-          ${badgeHtml}
         </div>
         ${cert.description ? `<p class="cert-desc">${cert.description}</p>` : ''}
       `;
