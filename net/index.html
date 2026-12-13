@@ -38,11 +38,10 @@
       <nav class="nav">
         <a href="#hero" class="nav-link">Home</a>
         <a href="#about" class="nav-link">About</a>
-        <a href="#certifications" class="nav-link">Certifications</a>
         <a href="#products" class="nav-link">Products</a>
         <a href="#awards" class="nav-link">Awards</a>
+        <a href="#certifications" class="nav-link">Certifications</a>
         <a href="#activities" class="nav-link">News & Activities</a>
-        <a href="#reading" class="nav-link">Reading</a>
         <a href="#blog" class="nav-link">Blog</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
@@ -83,17 +82,6 @@
           <p id="profile-summary" class="profile-text" style="margin-top: 1rem;"></p>
         </div>
         <button id="about-detail-btn" class="card-btn" style="margin-top: 1.5rem; max-width: 240px;">詳細な自己紹介を見る &rarr;</button>
-      </div>
-    </section>
-
-    <!-- 資格一覧：表示対象は certifications.json で管理 -->
-    <section id="certifications" class="section">
-      <!-- 資格一覧 -->
-      <div class="neo-paper">
-        <h3 class="subsection-title">資格一覧 (Certifications)</h3>
-        <ul id="certifications-container" class="certifications-list">
-          <!-- JSで資格リストを描画 -->
-        </ul>
       </div>
     </section>
 
@@ -147,6 +135,17 @@
       <div id="awards-expanded-list" class="list" style="display: none; margin-top: 1rem;"></div>
     </section>
 
+    <!-- 資格一覧：表示対象は certifications.json で管理 -->
+    <section id="certifications" class="section">
+      <!-- 資格一覧 -->
+      <div class="neo-paper">
+        <h3 class="subsection-title">資格一覧 (Certifications)</h3>
+        <ul id="certifications-container" class="certifications-list">
+          <!-- JSで資格リストを描画 -->
+        </ul>
+      </div>
+    </section>
+
     <!-- 5. Activities Section (News & Activities に改名、開閉トグル ＆ 日付ソート) -->
     <section id="activities" class="section">
       <div class="section-header">
@@ -164,26 +163,6 @@
 
       <!-- 残りの全実績表示コンテナ -->
       <div id="activities-expanded-list" class="list" style="display: none; margin-top: 1rem;"></div>
-    </section>
-
-    <!-- 6. Reading List Section -->
-    <section id="reading" class="section">
-      <div class="section-header">
-        <h2 class="section-title">Reading List</h2>
-        <div class="selector-wrapper">
-          <label for="reading-col-select" class="select-label">表示列数:</label>
-          <select id="reading-col-select" class="neo-select">
-            <option value="1">1列</option>
-            <option value="2">2列</option>
-            <option value="3">3列</option>
-            <option value="4">4列</option>
-            <option value="5">5列</option>
-          </select>
-        </div>
-      </div>
-      <div id="reading-grid" class="books-grid">
-        <!-- JSで書籍リストを描画 -->
-      </div>
     </section>
 
     <!-- 7. Blog Section -->
