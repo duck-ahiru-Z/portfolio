@@ -102,7 +102,6 @@ document.addEventListener('DOMContentLoaded', () => {
     './data/products.json',
     './data/awards.json',
     './data/activities.json',
-    './data/reading.json',
     './data/certifications.json',
     './data/links.json',
     './data/blog.json',
@@ -113,8 +112,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!res.ok) throw new Error(`${url} のロードに失敗しました。`);
     return res.json();
   })))
-  .then(([profile, products, awards, activities, reading, certifications, links, blog, officeVisits]) => {
-    initializePortfolio({ profile, products, awards, activities, reading, certifications, links, blog, officeVisits });
+  .then(([profile, products, awards, activities, certifications, links, blog, officeVisits]) => {
+    initializePortfolio({ profile, products, awards, activities, certifications, links, blog, officeVisits });
   })
   .catch(error => {
     showErrorFallback(error.message);
@@ -203,9 +202,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // 3. Activities Section (News & Activities アコーディオン ＆ 日付順ソート)
     setupActivitiesSection(datasets.activities);
 
-    // 4. Reading List Section
-    renderReadingList(datasets.reading);
-
     // 4.5 Blog Section
     setupBlogSection(datasets.blog);
 
@@ -214,7 +210,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 6. Column Selectors (プルダウン列数選択)
     setupColumnSelector('products-col-select', ['products-featured-grid', 'products-expanded-grid'], '1', '2');
-    setupColumnSelector('reading-col-select', ['reading-grid'], '3', '4');
 
     // 7. Links Section
     renderLinks(datasets.links);
@@ -631,36 +626,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     return item;
-  }
-
-  // ④ Reading List (Books)
-  function renderReadingList(reading) {
-    const readingContainer = document.getElementById('reading-grid');
-    if (!readingContainer) return;
-
-    readingContainer.innerHTML = '';
-    reading.forEach(book => {
-      const card = document.createElement('div');
-      card.className = 'book-card';
-
-      const tagsHtml = book.tags.map(t => `<span class="tag">${t}</span>`).join('');
-      const imageHtml = book.image 
-        ? `<img src="${book.image}" alt="${book.title}" class="book-cover" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-           <div class="image-placeholder" style="display:none;">[ NO COVER ]</div>`
-        : `<div class="image-placeholder">[ NO COVER ]</div>`;
-
-      card.innerHTML = `
-        <div class="book-cover-wrapper">
-          ${imageHtml}
-        </div>
-        <div class="book-info">
-          <div class="book-title" title="${book.title}">${book.title}</div>
-          <div class="book-author">${book.author}</div>
-          <div class="tag-list" style="margin-top:auto; margin-bottom:0; gap:0.25rem;">${tagsHtml}</div>
-        </div>
-      `;
-      readingContainer.appendChild(card);
-    });
   }
 
   // ⑤ Certifications
