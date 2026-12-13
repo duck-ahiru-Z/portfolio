@@ -323,5 +323,21 @@
     "productUrl": "https://duck-ahiru-z.github.io/counter/",
     "githubUrl": "https://github.com/duck-ahiru-z/counter",
     "tags": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "isFeatured": false,
+    "date": "2025.12",
+    "title": "文字数かさましくん",
+    "shortDescription": "Unicodeの正規化とゼロ幅スペースで、見た目と文字数の違いを試せるWebツール。",
+    "detailedDescription": "濁点分離（NFD）やゼロ幅スペースの挿入を切り替え、変換前後の文字数を比較できます。文字数はJavaScriptのUTF-16コード単位で計測しています。",
+    "behindTheScenes": "みかん・アイの開発直後に作った、初期の個人開発作品の一つです。",
+    "image": "",
+    "productUrl": "https://duck-ahiru-z.github.io/mozisuukasamashikun/",
+    "githubUrl": "https://github.com/duck-ahiru-Z/mozisuukasamashikun",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
   }
 ]
