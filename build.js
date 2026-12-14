@@ -18,7 +18,8 @@ function copyRecursive(src, dest) {
   
   if (isDirectory) {
     const base = path.basename(src);
-    if (base === 'net' || base === '.git' || base === 'node_modules' || base === '.gemini') {
+    // Keep historical snapshots outside the generated anonymous site.
+    if (base === 'net' || base === 'archive' || base === '.git' || base === 'node_modules' || base === '.gemini') {
       return;
     }
     if (!fs.existsSync(dest)) {
