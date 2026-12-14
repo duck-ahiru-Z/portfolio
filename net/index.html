@@ -28,6 +28,7 @@
   
   <!-- 制御ロジックJavaScript (データは非同期fetchで読み込むため個別のJSタグは不要) -->
   <script src="./script.js" defer></script>
+  <script src="./github-activity.js" defer></script>
 </head>
 <body>
 
@@ -143,6 +144,31 @@
         <ul id="certifications-container" class="certifications-list">
           <!-- JSで資格リストを描画 -->
         </ul>
+      </div>
+    </section>
+
+    <section id="github-activity" class="section">
+      <div class="section-header">
+        <h2 class="section-title">GitHub Contributions</h2>
+      </div>
+      <div class="neo-paper github-activity">
+        <div class="github-activity-header">
+          <p id="github-activity-status" role="status">活動データを読み込み中...</p>
+          <a href="https://github.com/duck-ahiru-Z" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+        <div id="github-activity-content" hidden>
+          <div class="github-calendar-scroll" tabindex="0" aria-label="過去1年間の活動ヒートマップ">
+            <div id="github-calendar" class="github-calendar"></div>
+          </div>
+          <div class="github-calendar-legend">少 <i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i> 多</div>
+          <div class="github-activity-header github-chart-header">
+            <h3 class="subsection-title">活動数の推移</h3>
+            <label for="github-period" class="select-label">集計単位</label>
+            <select id="github-period" class="neo-select"><option value="month">月別</option><option value="year">年別</option></select>
+          </div>
+          <div id="github-chart" class="github-chart" aria-label="活動数の棒グラフ"></div>
+        </div>
+        <p class="github-activity-note">GitHubの公開プロフィール上のコントリビューションを表示しています。</p>
       </div>
     </section>
 
